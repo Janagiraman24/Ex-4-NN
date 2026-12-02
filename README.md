@@ -1,8 +1,8 @@
 
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>JANAGIRAMAN M</H3>
+<H3>212224230101</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:</H3>
+<H3>27-11-2026</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
 To implement a Multilayer Perceptron for Multi classification
@@ -116,11 +116,80 @@ Normalize our dataset.
 
 <H3>Program:</H3> 
 
-Insert your code here
+```python
+import pandas as pd
+import sklearn
+from sklearn import preprocessing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import classification_report, confusion_matrix,accuracy_score
+import matplotlib.pyplot as plt
+```
+```python
+glass_dataset=pd.read_csv('/content/glass.csv')
+glass_dataset
+```
+```python
+glass_dataset.info()
+```
+```python
+x = glass_dataset.drop('Type', axis=1)
+y = glass_dataset['Type']
+```
+```python
+encoder = LabelEncoder()
+y = encoder.fit_transform(y)
+```
+```python
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+```
+```python
+scaler=StandardScaler()
+x_train=scaler.fit_transform(x_train)
+x_test=scaler.transform(x_test)
+```
+```python
+mlp=MLPClassifier(hidden_layer_sizes=(64,32,16),learning_rate_init=0.001,max_iter=1000)
+mlp.fit(x_train,y_train)
+loss_values = mlp.loss_curve_
+
+# Plot Loss vs Epoch
+plt.figure(figsize=(8, 5))
+plt.plot(loss_values, label='Training Loss')
+
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.title('MLP - Loss vs Epoch')
+plt.legend()
+plt.grid(True)
+
+plt.show()
+```
+```python
+predictions=mlp.predict(x_test)
+print(predictions)
+```
+```python
+print(confusion_matrix(y_test,predictions))
+print(classification_report(y_test,predictions))
+```
+```pythontrain_acc = accuracy_score(y_train, mlp.predict(x_train))
+test_acc = accuracy_score(y_test, mlp.predict(x_test))
+
+print("Training Accuracy:", train_acc * 100, "%")
+print("Testing Accuracy:", test_acc * 100, "%")
+```
 
 <H3>Output:</H3>
 
-Show your results here
+<img width="892" height="608" alt="image" src="https://github.com/user-attachments/assets/c92e82d4-904f-4bb5-8ba6-667bdec6cd2e" />
+
+<img width="582" height="423" alt="image" src="https://github.com/user-attachments/assets/8c7dd31d-2f8c-477d-b198-fc91f13e2bda" />
+
+<img width="530" height="50" alt="image" src="https://github.com/user-attachments/assets/4baa78d6-6243-496a-bd22-0f061614ada7" />
+
 
 <H3>Result:</H3>
 Thus, MLP is implemented for multi-classification using python.
